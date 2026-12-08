@@ -24,7 +24,11 @@ namespace NRO_Server.DatabaseManager.Player
                     DbContext.gI()?.ConnectToAccount();
                     using DbCommand command = DbContext.gI()?.Connection.CreateCommand();
                     if (command == null) return false;
-                    command.CommandText = $"SELECT \"id\" FROM \"disciple\" WHERE \"id\" = '{discipleId}'";
+                    command.CommandText = "SELECT \"id\" FROM \"disciple\" WHERE \"id\" = @discipleId";
+                    var pId = command.CreateParameter();
+                    pId.ParameterName = "@discipleId";
+                    pId.Value = discipleId;
+                    command.Parameters.Add(pId);
                     using var reader = command.ExecuteReader();
                     if (reader.HasRows)
                     {
@@ -211,23 +215,32 @@ namespace NRO_Server.DatabaseManager.Player
 
         public static bool Delete(int id)
         {
-            try
+            lock (Server.SQLLOCK)
             {
-                DbContext.gI()?.ConnectToAccount();
-                using DbCommand command = DbContext.gI()?.Connection.CreateCommand();
-                if (command == null) return false;
-                command.CommandText = $"DELETE FROM \"disciple\" WHERE \"id\" = {id};";
-                command.ExecuteNonQuery();
+                try
+                {
+                    DbContext.gI()?.ConnectToAccount();
+                    using DbCommand command = DbContext.gI()?.Connection.CreateCommand();
+                    if (command == null) return false;
+                    command.CommandText = "DELETE FROM \"disciple\" WHERE \"id\" = @id;";
+                    var pId = command.CreateParameter();
+                    pId.ParameterName = "@id";
+                    pId.Value = id;
+                    command.Parameters.Add(pId);
+                    command.ExecuteNonQuery();
+                }
+                catch (Exception e)
+                {
+                    Server.Gi().Logger.Error($"Delete disciple error: {e.Message}\n{e.StackTrace}");
+                    return false;
+                }
+                finally
+                {
+                    DbContext.gI()?.CloseConnect();
+                }
+                return true;
             }
-            catch (Exception e)
-            {
-                Server.Gi().Logger.Error($"Create new character error: {e.Message}\n{e.StackTrace}");
-                return false;
-            }
-            finally
-            {
-                DbContext.gI()?.CloseConnect();
-            }
+        }
             return false; 
         }
     }

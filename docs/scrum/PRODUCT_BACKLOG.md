@@ -59,7 +59,7 @@ Tài liệu quản lý toàn bộ yêu cầu sản phẩm theo **Epic** và **Us
   - *Là* Backend Dev, *tôi muốn* rà soát luồng đăng nhập trong `be/Sources/` để đảm bảo không log thông tin nhạy cảm và chống brute-force cơ bản, *để* bảo vệ tài khoản người chơi.
   - *Phạm vi:* `be/Sources/`.
 
-- **US-07** `[P2 | 5 SP | Todo]` — **Logging có cấu trúc & Health Endpoint cho Server**
+- **US-07** `[P2 | 5 SP | In Progress]` — **Logging có cấu trúc & Health Endpoint cho Server**
   - *Là* DevOps/Admin, *tôi muốn* chuẩn hóa log Serilog của `be/` (stdout cho Docker) và thêm cơ chế kiểm tra trạng thái server, *để* dễ theo dõi lỗi trong `docker logs nro_be`.
   - *Phạm vi:* `be/Sources/`, `be/NRO_9SAO.csproj`.
 

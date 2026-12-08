@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using Microsoft.Extensions.Configuration;
 using NRO_Server.Application.IO;
 using NRO_Server.Application.Threading;
@@ -10,6 +11,17 @@ namespace NRO_Server.Application.Main
     public class DragonBall
     {
         private static bool keepRunning = true;
+        private static readonly ManualResetEventSlim ShutdownEvent = new(false);
+        private static int _stopped = 0;
+
+        private static void StopServerOnce(IServerLogger logger)
+        {
+            if (Interlocked.Exchange(ref _stopped, 1) == 0)
+            {
+                logger.Print("Server stopping...");
+                Server.Gi().StopServer();
+            }
+        }
         static void Main(string[] args)
         {
             
@@ -23,11 +35,27 @@ namespace NRO_Server.Application.Main
             Console.CancelKeyPress += delegate(object sender, ConsoleCancelEventArgs e) {
                 e.Cancel = true;
                 DragonBall.keepRunning = false;
+                ShutdownEvent.Set();
             };
-            while (keepRunning)
+            AppDomain.CurrentDomain.ProcessExit += delegate {
+                DragonBall.keepRunning = false;
+                ShutdownEvent.Set();
+                StopServerOnce(logger);
+            };
+            if (Console.IsInputRedirected)
+            {
+                logger.Print("Running in non-interactive mode. Waiting for shutdown signal...");
+                ShutdownEvent.Wait();
+            }
+            while (keepRunning && !Console.IsInputRedirected)
             {
                 var type = Console.ReadLine();
-                if (type != null && type.Contains("baotri"))
+                if (type == null)
+                {
+                    ShutdownEvent.Wait();
+                    break;
+                }
+                if (type.Contains("baotri"))
                 {
                     var time = 1;
                     try
@@ -70,8 +98,7 @@ namespace NRO_Server.Application.Main
                    Console.WriteLine("Not Found Action..."); 
                 }
             }
-            logger.Print("Server stopping...");
-            Server.Gi().StopServer();
+            StopServerOnce(logger);
         }
     }
 }
