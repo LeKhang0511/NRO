@@ -60,12 +60,13 @@ namespace NRO.Tests
         [Fact]
         public void ApplyDatabaseEnvOverrides_OverridesAllFields_WhenEnvVarsSet()
         {
-            Manager.MySqlHost = "postgres";
-            Manager.MySqlPort = 5432;
-            Manager.MySqlUsername = "nro";
-            Manager.MySqlPassword = "nro_password";
-            Manager.MySqlDBData = "nro_9sao_data";
-            Manager.MySqlDBAccount = "nro_9sao_acc";
+            var manager = (Manager)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(Manager));
+            manager.MySqlHost = "postgres";
+            manager.MySqlPort = 5432;
+            manager.MySqlUsername = "nro";
+            manager.MySqlPassword = "nro_password";
+            manager.MySqlDBData = "nro_9sao_data";
+            manager.MySqlDBAccount = "nro_9sao_acc";
 
             Environment.SetEnvironmentVariable("NRO_DB_HOST", "127.0.0.1");
             Environment.SetEnvironmentVariable("NRO_DB_PORT", "5433");
@@ -74,25 +75,26 @@ namespace NRO.Tests
             Environment.SetEnvironmentVariable("NRO_DB_DATA", "custom_data");
             Environment.SetEnvironmentVariable("NRO_DB_ACCOUNT", "custom_acc");
 
-            Manager.ApplyDatabaseEnvOverrides();
+            manager.ApplyDatabaseEnvOverrides();
 
-            Assert.Equal("127.0.0.1", Manager.MySqlHost);
-            Assert.Equal(5433, Manager.MySqlPort);
-            Assert.Equal("custom_user", Manager.MySqlUsername);
-            Assert.Equal("custom_pass", Manager.MySqlPassword);
-            Assert.Equal("custom_data", Manager.MySqlDBData);
-            Assert.Equal("custom_acc", Manager.MySqlDBAccount);
+            Assert.Equal("127.0.0.1", manager.MySqlHost);
+            Assert.Equal(5433, manager.MySqlPort);
+            Assert.Equal("custom_user", manager.MySqlUsername);
+            Assert.Equal("custom_pass", manager.MySqlPassword);
+            Assert.Equal("custom_data", manager.MySqlDBData);
+            Assert.Equal("custom_acc", manager.MySqlDBAccount);
         }
 
         [Fact]
         public void ApplyDatabaseEnvOverrides_KeepsExistingPort_WhenEnvPortInvalid()
         {
-            Manager.MySqlPort = 5432;
+            var manager = (Manager)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(Manager));
+            manager.MySqlPort = 5432;
             Environment.SetEnvironmentVariable("NRO_DB_PORT", "not_a_number");
 
-            Manager.ApplyDatabaseEnvOverrides();
+            manager.ApplyDatabaseEnvOverrides();
 
-            Assert.Equal(5432, Manager.MySqlPort);
+            Assert.Equal(5432, manager.MySqlPort);
         }
     }
 }

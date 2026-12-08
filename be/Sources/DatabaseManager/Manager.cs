@@ -199,7 +199,7 @@ namespace NRO_Server.DatabaseManager
             EffectData = _configuration.GetSection("server").GetSection("resource").GetSection("effect").GetSection("data").Value;
             EffectImg = _configuration.GetSection("server").GetSection("resource").GetSection("effect").GetSection("image").Value;
         }
-        public static void ApplyDatabaseEnvOverrides()
+        public void ApplyDatabaseEnvOverrides()
         {
             MySqlHost = GetEnvOrDefault("NRO_DB_HOST", MySqlHost);
             if (int.TryParse(Environment.GetEnvironmentVariable("NRO_DB_PORT"), out var envPort))
