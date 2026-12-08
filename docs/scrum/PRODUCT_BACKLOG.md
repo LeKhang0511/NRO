@@ -92,13 +92,14 @@ Tài liệu quản lý toàn bộ yêu cầu sản phẩm theo **Epic** và **Us
 
 ---
 
-## Lộ trình phát triển đề xuất (7 Sprint — mỗi Sprint 2 tuần)
+## Lộ trình phát triển đề xuất (8 Sprint — mỗi Sprint 2 tuần)
 | Sprint | Mục tiêu | Kết quả cần đạt |
 | :---: | :--- | :--- |
 | **Sprint 1** | Foundation | CI, config `NRO_DB_*`, unit test đầu tiên *(Đã xong phần hạ tầng)* |
-| **Sprint 2** | Database & Account | Migration, import dữ liệu, seed, đăng nhập & nhân vật |
-| **Sprint 3** | Network & World | Kết nối TCP Unity–BE, vào map, đồng bộ di chuyển |
-| **Sprint 4** | Gameplay | Chiến đấu, kỹ năng, EXP, vật phẩm, nhiệm vụ cơ bản |
-| **Sprint 5** | Graphics & UX | Cải tiến sprite 2D, animation, hiệu ứng, UI/UX |
-| **Sprint 6** | Platform & Security | Nâng cấp `.NET` LTS, bảo mật, Android IL2CPP, cô lập plugin iOS |
-| **Sprint 7** | QA & Release | Kiểm thử tải, Admin Dashboard, phát hành Beta |
+| **Sprint 2** | Database Foundation | Schema PostgreSQL, import dữ liệu `pg_converted/`, Seed Data |
+| **Sprint 3** | Account & Character | Đăng ký, đăng nhập, tạo/chọn/lưu nhân vật, integration test DB |
+| **Sprint 4** | Network & World | Kết nối TCP Unity–BE, vào map, đồng bộ di chuyển |
+| **Sprint 5** | Gameplay | Chiến đấu, kỹ năng, HP/MP/EXP, vật phẩm và nhiệm vụ cơ bản |
+| **Sprint 6** | Graphics & UX | Cải tiến sprite 2D, animation, hiệu ứng, UI/UX |
+| **Sprint 7** | Platform & Security | Nâng cấp `.NET` LTS, bảo mật, Android IL2CPP, cô lập plugin iOS |
+| **Sprint 8** | Admin, QA & Release | Admin Dashboard, kiểm thử tải, phát hành Beta |

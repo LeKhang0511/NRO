@@ -96,8 +96,16 @@ jobs:
         env:
           PGPASSWORD: nro_password
         run: |
+          found=0
           for f in db/migrations/*.sql; do
             [ -e "$f" ] || continue
+            found=1
             echo "Running migration $f..."
             psql -h localhost -U nro -d nro_db -v ON_ERROR_STOP=1 -f "$f"
           done
+          if [ "$found" -eq 0 ]; then
+            echo "No migration SQL files found in db/migrations/"
+            exit 1
+          fi
+          echo "Verifying schema_migrations table..."
+          psql -h localhost -U nro -d nro_db -c "SELECT version, description FROM schema_migrations;"
