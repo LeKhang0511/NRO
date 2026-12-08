@@ -88,6 +88,9 @@ jobs:
             echo "Running $f..."
             psql -h localhost -U nro -d nro_db -v ON_ERROR_STOP=1 -f "$f"
           done
+          echo "Verifying required databases exist..."
+          psql -h localhost -U nro -d nro_9sao_data -c "SELECT 1;"
+          psql -h localhost -U nro -d nro_9sao_acc -c "SELECT 1;"
 
       - name: Run db/migrations scripts (if present)
         env:

@@ -52,7 +52,7 @@ Tài liệu quản lý toàn bộ yêu cầu sản phẩm theo **Epic** và **Us
   - *Phạm vi:* `tests/be/`, `.github/workflows/ci.yml`.
   - *Acceptance Criteria:*
     - [x] Có ít nhất 5 unit test cho các hàm xử lý dữ liệu/tính toán lõi trong `be/Sources/`.
-    - [ ] `dotnet test tests --configuration Release` pass trên GitHub Actions.
+    - [x] `dotnet test tests --configuration Release` pass trên GitHub Actions.
 
 ### Epic E3: Backend Gameplay & Security
 - **US-06** `[P1 | 5 SP | Todo]` — **Kiểm tra & nâng cấp bảo mật mật khẩu / session đăng nhập**
@@ -75,3 +75,30 @@ Tài liệu quản lý toàn bộ yêu cầu sản phẩm theo **Epic** và **Us
 - **US-10** `[P2 | 8 SP | Todo]` — **Xử lý tương thích iOS (loại bỏ/cô lập plugin Desktop-only)**
   - *Là* Mobile Dev, *tôi muốn* bọc `#if !UNITY_IOS` cho `MonoHook` và `StandaloneFileBrowser` (hoặc đồng bộ base từ `NRO_References/Mod-nro-unity`), *để* build được Xcode project cho iOS với IL2CPP AOT.
   - *Phạm vi:* `fe/GameProject/DragonBoy/Assets/MonoHook/`, `fe/GameProject/DragonBoy/Assets/StandaloneFileBrowser/`.
+
+### Vertical Slice & Gameplay (Ưu tiên cho người chơi)
+- **US-11** `[P0 | 5 SP | Todo]` — **Hoàn thiện PostgreSQL Schema (`nro_9sao_acc`, `nro_9sao_data`)**
+  - *Là* Database Dev, *tôi muốn* có đầy đủ bảng, khóa chính/ngoại và index trong `db/migrations/`, *để* hệ thống lưu trữ tài khoản, nhân vật, vật phẩm, kỹ năng và nhiệm vụ nhất quán.
+- **US-12** `[P0 | 8 SP | Todo]` — **Import & kiểm chứng dữ liệu MySQL sang PostgreSQL**
+  - *Là* Database Dev, *tôi muốn* import thành công `db/pg_converted/` vào PostgreSQL 16 và đối chiếu kiểu dữ liệu/sequence, *để* game có dữ liệu quái, NPC, map và vật phẩm đầy đủ.
+- **US-13** `[P1 | 3 SP | Todo]` — **Tạo Seed Data chuẩn cho QA (`db/seeds/`)**
+  - *Là* QA, *tôi muốn* có script seed tài khoản test và nhân vật mẫu chạy idempotent, *để* kiểm thử nhanh mỗi Sprint Review.
+- **US-14** `[P0 | 5 SP | Todo]` — **Đăng ký & Đăng nhập tài khoản từ Unity Client**
+  - *Là* Người chơi, *tôi muốn* đăng ký và đăng nhập bằng tài khoản lưu trong `nro_9sao_acc`, *để* vào được màn hình chọn nhân vật an toàn.
+- **US-15** `[P0 | 5 SP | Todo]` — **Tạo, chọn và lưu nhân vật vào PostgreSQL**
+  - *Là* Người chơi, *tôi muốn* tạo nhân vật mới, thoát game và đăng nhập lại vẫn giữ nguyên chỉ số/vị trí, *để* không bị mất tiến trình.
+- **US-16** `[P0 | 5 SP | Todo]` — **Kiểm thử tích hợp Database & Vertical Slice cơ bản**
+  - *Là* Team Dev, *tôi muốn* có integration test và kiểm thử luồng `Đăng nhập -> Chọn nhân vật -> Vào map -> Di chuyển -> Chiến đấu -> Lưu`, *để* xác nhận game chạy ổn định end-to-end.
+
+---
+
+## Lộ trình phát triển đề xuất (7 Sprint — mỗi Sprint 2 tuần)
+| Sprint | Mục tiêu | Kết quả cần đạt |
+| :---: | :--- | :--- |
+| **Sprint 1** | Foundation | CI, config `NRO_DB_*`, unit test đầu tiên *(Đã xong phần hạ tầng)* |
+| **Sprint 2** | Database & Account | Migration, import dữ liệu, seed, đăng nhập & nhân vật |
+| **Sprint 3** | Network & World | Kết nối TCP Unity–BE, vào map, đồng bộ di chuyển |
+| **Sprint 4** | Gameplay | Chiến đấu, kỹ năng, EXP, vật phẩm, nhiệm vụ cơ bản |
+| **Sprint 5** | Graphics & UX | Cải tiến sprite 2D, animation, hiệu ứng, UI/UX |
+| **Sprint 6** | Platform & Security | Nâng cấp `.NET` LTS, bảo mật, Android IL2CPP, cô lập plugin iOS |
+| **Sprint 7** | QA & Release | Kiểm thử tải, Admin Dashboard, phát hành Beta |

@@ -31,6 +31,7 @@ NRO/
 
 ## Quản lý dự án (Agile / Scrum)
 - [Product Backlog](docs/scrum/PRODUCT_BACKLOG.md)
-- [Sprint 1 Backlog](docs/scrum/SPRINT_BACKLOG.md)
+- [Sprint 1 Backlog](docs/scrum/SPRINT_BACKLOG.md) | [Sprint 2 Backlog](docs/scrum/SPRINT_2_BACKLOG.md)
+- [Scrum Roles & Ceremonies](docs/scrum/CEREMONIES.md)
 - [Definition of Done (DoD)](docs/scrum/DEFINITION_OF_DONE.md)
 - [Thiết lập GitHub Projects](docs/scrum/GITHUB_PROJECTS_SETUP.md) (`scripts/setup-github-scrum.ps1`)
