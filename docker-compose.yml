@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nro_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nro
+      POSTGRES_PASSWORD: nro_password
+      POSTGRES_DB: nro_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - nro_pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+
+  be:
+    build:
+      context: ./be
+    container_name: nro_be
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "14445:14445"
+
+volumes:
+  nro_pgdata:
+    external: true
+    name: db_nro_pgdata

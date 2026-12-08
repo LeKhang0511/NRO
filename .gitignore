@@ -1,0 +1,22 @@
+# Build & runtime artifacts
+build/
+be/bin/
+be/obj/
+be/svlogs/
+
+# Unity generated folders
+fe/GameProject/DragonBoy/Library/
+fe/GameProject/DragonBoy/Temp/
+fe/GameProject/DragonBoy/Logs/
+fe/GameProject/DragonBoy/Obj/
+fe/GameProject/DragonBoy/UserSettings/
+
+# Environment & secrets
+.env
+
+# IDE / OS
+*.user
+*.suo
+.vs/
+.DS_Store
+Thumbs.db
