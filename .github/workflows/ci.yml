@@ -92,6 +92,15 @@ jobs:
           psql -h localhost -U nro -d nro_9sao_data -c "SELECT 1;"
           psql -h localhost -U nro -d nro_9sao_acc -c "SELECT 1;"
 
+      - name: Load pg_converted schema and data
+        env:
+          PGPASSWORD: nro_password
+        run: |
+          psql -h localhost -U nro -d nro_9sao_acc -v ON_ERROR_STOP=1 -f db/pg_converted/nro_acc2.pg.sql
+          psql -h localhost -U nro -d nro_9sao_data -v ON_ERROR_STOP=1 -f db/pg_converted/nro_data2.pg.sql
+          psql -h localhost -U nro -d nro_9sao_acc -c 'SELECT COUNT(*) FROM "character";'
+          psql -h localhost -U nro -d nro_9sao_data -c 'SELECT COUNT(*) FROM "boss";'
+
       - name: Run db/migrations scripts (if present)
         env:
           PGPASSWORD: nro_password

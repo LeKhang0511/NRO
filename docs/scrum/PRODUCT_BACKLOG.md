@@ -33,14 +33,14 @@ Tài liệu quản lý toàn bộ yêu cầu sản phẩm theo **Epic** và **Us
     - [x] Khi chạy trong Docker Compose, mặc định dùng `host=postgres` từ `config.json` hoặc env.
 
 ### Epic E2: Database & Migration Stability
-- **US-03** `[P0 | 5 SP | Todo]` — **Nạp & xác thực toàn bộ dữ liệu PostgreSQL từ `pg_converted/`**
+- **US-03** `[P0 | 5 SP | Superseded]` — **Nạp & xác thực toàn bộ dữ liệu PostgreSQL từ `pg_converted/`** *(Đã gộp và mở rộng thành `US-11`, `US-12` trong Sprint 2)*
   - *Là* Database Dev, *tôi muốn* đưa script khởi tạo schema & data từ `db/pg_converted/` vào luồng `db/migrations/` chuẩn, *để* bất kỳ thành viên nào chạy `docker compose up -d` đều có đủ bảng `nro_9sao_acc` và `nro_9sao_data` để chơi ngay.
   - *Phạm vi:* `db/init/`, `db/migrations/`, `db/pg_converted/`.
   - *Acceptance Criteria:*
     - [ ] Container `nro_postgres` khởi tạo sạch không lỗi SQL.
     - [ ] Job `db-init-check` trong CI pass 100% với các file migration mới.
 
-- **US-04** `[P1 | 3 SP | Todo]` — **Tạo dữ liệu mẫu (Seed Data) cho môi trường Dev/QA**
+- **US-04** `[P1 | 3 SP | Superseded]` — **Tạo dữ liệu mẫu (Seed Data) cho môi trường Dev/QA** *(Đã gộp thành `US-13` trong Sprint 2)*
   - *Là* QA/Tester, *tôi muốn* có script `db/seeds/dev_seed.sql` tạo sẵn tài khoản test (Admin + Player thường + vật phẩm cơ bản), *để* kiểm thử nhanh mỗi Sprint Review.
   - *Phạm vi:* `db/seeds/`.
   - *Acceptance Criteria:*
@@ -62,6 +62,14 @@ Tài liệu quản lý toàn bộ yêu cầu sản phẩm theo **Epic** và **Us
 - **US-07** `[P2 | 5 SP | Todo]` — **Logging có cấu trúc & Health Endpoint cho Server**
   - *Là* DevOps/Admin, *tôi muốn* chuẩn hóa log Serilog của `be/` (stdout cho Docker) và thêm cơ chế kiểm tra trạng thái server, *để* dễ theo dõi lỗi trong `docker logs nro_be`.
   - *Phạm vi:* `be/Sources/`, `be/NRO_9SAO.csproj`.
+
+- **US-17** `[P1 | 5 SP | Todo]` — **Chống SQL Injection (Parameterized Queries) & chuẩn hóa Exception Handling**
+  - *Là* Backend Dev, *tôi muốn* thay 27 truy vấn ghép chuỗi trong `be/Sources/DatabaseManager/` sang `NpgsqlParameter` và rà soát 336 khối `catch (Exception)` trong `be/Sources/`, *để* tránh lỗi bảo mật và nuốt lỗi âm thầm.
+  - *Phạm vi:* `be/Sources/DatabaseManager/`, `be/Sources/`.
+
+- **US-18** `[P1 | 3 SP | Todo]` — **Nâng cấp Backend từ .NET 6 (EOL) lên .NET 8 LTS**
+  - *Là* Tech Lead, *tôi muốn* cập nhật `be/NRO_9SAO.csproj`, `be/Dockerfile` và `.github/workflows/ci.yml` lên `.NET 8 LTS`, *để* đảm bảo bản vá bảo mật và hỗ trợ dài hạn.
+  - *Phạm vi:* `be/NRO_9SAO.csproj`, `be/Dockerfile`, `.github/workflows/ci.yml`.
 
 ### Epic E4: Cross-Platform Unity Client
 - **US-08** `[P1 | 3 SP | Todo]` — **Cấu hình Server List linh hoạt cho Client Unity**
