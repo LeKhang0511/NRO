@@ -63,11 +63,11 @@ Tài liệu quản lý toàn bộ yêu cầu sản phẩm theo **Epic** và **Us
   - *Là* DevOps/Admin, *tôi muốn* chuẩn hóa log Serilog của `be/` (stdout cho Docker) và thêm cơ chế kiểm tra trạng thái server, *để* dễ theo dõi lỗi trong `docker logs nro_be`.
   - *Phạm vi:* `be/Sources/`, `be/NRO_9SAO.csproj`.
 
-- **US-17** `[P1 | 5 SP | Todo]` — **Chống SQL Injection (Parameterized Queries) & chuẩn hóa Exception Handling**
+- **US-17** `[P1 | 5 SP | In Progress]` — **Chống SQL Injection (Parameterized Queries) & chuẩn hóa Exception Handling**
   - *Là* Backend Dev, *tôi muốn* thay 27 truy vấn ghép chuỗi trong `be/Sources/DatabaseManager/` sang `NpgsqlParameter` và rà soát 336 khối `catch (Exception)` trong `be/Sources/`, *để* tránh lỗi bảo mật và nuốt lỗi âm thầm.
   - *Phạm vi:* `be/Sources/DatabaseManager/`, `be/Sources/`.
 
-- **US-18** `[P1 | 3 SP | Todo]` — **Nâng cấp Backend từ .NET 6 (EOL) lên .NET 8 LTS**
+- **US-18** `[P1 | 3 SP | Done]` — **Nâng cấp Backend từ .NET 6 (EOL) lên .NET 8 LTS**
   - *Là* Tech Lead, *tôi muốn* cập nhật `be/NRO_9SAO.csproj`, `be/Dockerfile` và `.github/workflows/ci.yml` lên `.NET 8 LTS`, *để* đảm bảo bản vá bảo mật và hỗ trợ dài hạn.
   - *Phạm vi:* `be/NRO_9SAO.csproj`, `be/Dockerfile`, `.github/workflows/ci.yml`.
 
@@ -87,9 +87,9 @@ Tài liệu quản lý toàn bộ yêu cầu sản phẩm theo **Epic** và **Us
 ### Vertical Slice & Gameplay (Ưu tiên cho người chơi)
 - **US-11** `[P0 | 5 SP | Todo]` — **Hoàn thiện PostgreSQL Schema (`nro_9sao_acc`, `nro_9sao_data`)**
   - *Là* Database Dev, *tôi muốn* có đầy đủ bảng, khóa chính/ngoại và index trong `db/migrations/`, *để* hệ thống lưu trữ tài khoản, nhân vật, vật phẩm, kỹ năng và nhiệm vụ nhất quán.
-- **US-12** `[P0 | 8 SP | Todo]` — **Import & kiểm chứng dữ liệu MySQL sang PostgreSQL**
+- **US-12** `[P0 | 8 SP | Done]` — **Import & kiểm chứng dữ liệu MySQL sang PostgreSQL**
   - *Là* Database Dev, *tôi muốn* import thành công `db/pg_converted/` vào PostgreSQL 16 và đối chiếu kiểu dữ liệu/sequence, *để* game có dữ liệu quái, NPC, map và vật phẩm đầy đủ.
-- **US-13** `[P1 | 3 SP | Todo]` — **Tạo Seed Data chuẩn cho QA (`db/seeds/`)**
+- **US-13** `[P1 | 3 SP | Done]` — **Tạo Seed Data chuẩn cho QA (`db/seeds/`)**
   - *Là* QA, *tôi muốn* có script seed tài khoản test và nhân vật mẫu chạy idempotent, *để* kiểm thử nhanh mỗi Sprint Review.
 - **US-14** `[P0 | 5 SP | Todo]` — **Đăng ký & Đăng nhập tài khoản từ Unity Client**
   - *Là* Người chơi, *tôi muốn* đăng ký và đăng nhập bằng tài khoản lưu trong `nro_9sao_acc`, *để* vào được màn hình chọn nhân vật an toàn.

@@ -11,8 +11,8 @@
 | Story | Tên | SP | Thành phần | Trạng thái |
 | :---: | :--- | :---: | :---: | :---: |
 | **US-11** | Hoàn thiện PostgreSQL Schema (`nro_9sao_acc`, `nro_9sao_data`) | 5 | `DB` | `Todo` |
-| **US-12** | Import & kiểm chứng dữ liệu từ `db/pg_converted/` | 8 | `DB` | `Todo` |
-| **US-13** | Tạo Seed Data (`db/seeds/dev_seed.sql`) cho QA | 3 | `DB / QA` | `Todo` |
+| **US-12** | Import & kiểm chứng dữ liệu từ `db/pg_converted/` | 8 | `DB` | `Done` |
+| **US-13** | Tạo Seed Data (`db/seeds/dev_seed.sql`) cho QA | 3 | `DB / QA` | `Done` |
 
 ---
 

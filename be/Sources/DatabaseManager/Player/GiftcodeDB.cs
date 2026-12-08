@@ -17,7 +17,11 @@ namespace NRO_Server.DatabaseManager.Player
                     DbContext.gI()?.ConnectToAccount();
                     using DbCommand command = DbContext.gI()?.Connection.CreateCommand();
                     if (command == null) return -1;
-                    command.CommandText = $"SELECT \"type\" FROM \"giftcode\" WHERE \"code\" = '{code}' AND count > 0 AND time_expire >= CURRENT_TIMESTAMP";
+                    command.CommandText = "SELECT \"type\" FROM \"giftcode\" WHERE \"code\" = @code AND count > 0 AND time_expire >= CURRENT_TIMESTAMP";
+                    var pCode = command.CreateParameter();
+                    pCode.ParameterName = "@code";
+                    pCode.Value = code;
+                    command.Parameters.Add(pCode);
                     using var reader = command.ExecuteReader();
                     if (reader.HasRows && reader.Read())
                     {
@@ -47,7 +51,15 @@ namespace NRO_Server.DatabaseManager.Player
                     DbContext.gI()?.ConnectToAccount();
                     using DbCommand command = DbContext.gI()?.Connection.CreateCommand();
                     if (command == null) return false;
-                    command.CommandText = $"SELECT \"code\" FROM \"giftcode_used\" WHERE \"type\" = '{codeType}' AND \"character\"= '{character}'";
+                    command.CommandText = "SELECT \"code\" FROM \"giftcode_used\" WHERE \"type\" = @codeType AND \"character\" = @character";
+                    var pType = command.CreateParameter();
+                    pType.ParameterName = "@codeType";
+                    pType.Value = codeType.ToString();
+                    command.Parameters.Add(pType);
+                    var pChar = command.CreateParameter();
+                    pChar.ParameterName = "@character";
+                    pChar.Value = character;
+                    command.Parameters.Add(pChar);
                     using var reader = command.ExecuteReader();
                     if (reader.HasRows)
                     {

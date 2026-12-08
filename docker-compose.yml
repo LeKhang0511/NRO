@@ -4,9 +4,9 @@ services:
     container_name: nro_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: nro
-      POSTGRES_PASSWORD: nro_password
-      POSTGRES_DB: nro_db
+      POSTGRES_USER: ${POSTGRES_USER:-nro}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nro_password}
+      POSTGRES_DB: ${POSTGRES_DB:-nro_db}
     ports:
       - "5432:5432"
     volumes:
@@ -14,7 +14,7 @@ services:
       - ./db/init:/docker-entrypoint-initdb.d:ro
       - ./db/pg_converted:/pg_converted:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U nro -d nro_db"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nro} -d ${POSTGRES_DB:-nro_db}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -27,6 +27,11 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    environment:
+      NRO_DB_HOST: postgres
+      NRO_DB_PORT: 5432
+      NRO_DB_USER: ${POSTGRES_USER:-nro}
+      NRO_DB_PASSWORD: ${POSTGRES_PASSWORD:-nro_password}
     ports:
       - "14445:14445"
 
@@ -38,6 +43,11 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    environment:
+      NRO_DB_HOST: postgres
+      NRO_DB_PORT: 5432
+      NRO_DB_USER: ${POSTGRES_USER:-nro}
+      NRO_DB_PASSWORD: ${POSTGRES_PASSWORD:-nro_password}
     ports:
       - "8080:8080"
 

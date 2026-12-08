@@ -345,7 +345,15 @@ namespace NRO_Server.DatabaseManager.Player
                     DbContext.gI()?.ConnectToAccount();
                     using DbCommand command = DbContext.gI()?.Connection.CreateCommand();
                     if (command == null) return false;
-                    command.CommandText = $"SELECT \"id\" FROM \"user\" WHERE \"password\" = '{oldPass}' AND \"id\"=" + userId + " LIMIT 1;";
+                    command.CommandText = "SELECT \"id\" FROM \"user\" WHERE \"password\" = @oldPass AND \"id\" = @userId LIMIT 1;";
+                    var pOldPass = command.CreateParameter();
+                    pOldPass.ParameterName = "@oldPass";
+                    pOldPass.Value = oldPass;
+                    command.Parameters.Add(pOldPass);
+                    var pUserId = command.CreateParameter();
+                    pUserId.ParameterName = "@userId";
+                    pUserId.Value = userId;
+                    command.Parameters.Add(pUserId);
                     using var reader = command.ExecuteReader();
                     if (reader.HasRows)
                     {
@@ -375,7 +383,15 @@ namespace NRO_Server.DatabaseManager.Player
                     DbContext.gI()?.ConnectToAccount();
                     using DbCommand command = DbContext.gI()?.Connection.CreateCommand();
                     if (command == null) return false;
-                    command.CommandText = $"UPDATE \"user\" SET \"password\"='{newPass}' WHERE \"id\"=" + userId + " LIMIT 1;";
+                    command.CommandText = "UPDATE \"user\" SET \"password\" = @newPass WHERE \"id\" = @userId;";
+                    var pNewPass = command.CreateParameter();
+                    pNewPass.ParameterName = "@newPass";
+                    pNewPass.Value = newPass;
+                    command.Parameters.Add(pNewPass);
+                    var pUserId = command.CreateParameter();
+                    pUserId.ParameterName = "@userId";
+                    pUserId.Value = userId;
+                    command.Parameters.Add(pUserId);
                     command.ExecuteNonQuery();
                     return true;
                 }

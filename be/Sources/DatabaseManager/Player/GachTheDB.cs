@@ -17,7 +17,11 @@ namespace NRO_Server.DatabaseManager.Player
                     DbContext.gI()?.ConnectToAccount();
                     using DbCommand command = DbContext.gI()?.Connection.CreateCommand();
                     if (command == null) return false;
-                    command.CommandText = $"SELECT \"callback_sign\" FROM \"napthe\" WHERE \"callback_sign\" = '{sign}'";
+                    command.CommandText = "SELECT \"callback_sign\" FROM \"napthe\" WHERE \"callback_sign\" = @sign";
+                    var pSign = command.CreateParameter();
+                    pSign.ParameterName = "@sign";
+                    pSign.Value = sign;
+                    command.Parameters.Add(pSign);
                     using var reader = command.ExecuteReader();
                     if (reader.HasRows)
                     {

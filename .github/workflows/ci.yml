@@ -8,15 +8,15 @@ on:
 
 jobs:
   be-build-test:
-    name: Backend Build & Test (.NET 6)
+    name: Backend Build & Test (.NET 8)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup .NET 6
+      - name: Setup .NET 8
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '6.0.x'
+          dotnet-version: '8.0.x'
 
       - name: Restore dependencies
         run: dotnet restore be/NRO_9SAO.csproj
@@ -100,6 +100,13 @@ jobs:
           psql -h localhost -U nro -d nro_9sao_data -v ON_ERROR_STOP=1 -f db/pg_converted/nro_data2.pg.sql
           psql -h localhost -U nro -d nro_9sao_acc -c 'SELECT COUNT(*) FROM "character";'
           psql -h localhost -U nro -d nro_9sao_data -c 'SELECT COUNT(*) FROM "boss";'
+
+      - name: Verify idempotent QA seed data
+        env:
+          PGPASSWORD: nro_password
+        run: |
+          psql -h localhost -U nro -d nro_9sao_acc -v ON_ERROR_STOP=1 -f db/seeds/dev_seed.sql
+          psql -h localhost -U nro -d nro_9sao_acc -v ON_ERROR_STOP=1 -f db/seeds/dev_seed.sql
 
       - name: Run db/migrations scripts (if present)
         env:
