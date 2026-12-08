@@ -28,3 +28,9 @@ NRO/
    docker compose up -d
    ```
    Mở `fe/GameProject/DragonBoy` bằng Unity `2023.2.20f1`, trỏ IP `127.0.0.1:14445` rồi nhấn **Play** (xem thêm [docs/ARCHITECTURE_AND_BUILD.md](docs/ARCHITECTURE_AND_BUILD.md)).
+
+## Quản lý dự án (Agile / Scrum)
+- [Product Backlog](docs/scrum/PRODUCT_BACKLOG.md)
+- [Sprint 1 Backlog](docs/scrum/SPRINT_BACKLOG.md)
+- [Definition of Done (DoD)](docs/scrum/DEFINITION_OF_DONE.md)
+- [Thiết lập GitHub Projects](docs/scrum/GITHUB_PROJECTS_SETUP.md) (`scripts/setup-github-scrum.ps1`)
