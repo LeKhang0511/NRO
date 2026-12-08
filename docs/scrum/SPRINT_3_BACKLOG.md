@@ -12,7 +12,7 @@
 | :---: | :--- | :---: | :---: | :---: |
 | **US-14** | Đăng ký & Đăng nhập tài khoản từ Unity Client | 5 | `BE / FE` | `Todo` |
 | **US-15** | Tạo, chọn và lưu nhân vật vào PostgreSQL | 5 | `BE / FE / DB` | `Todo` |
-| **US-16** | Kiểm thử tích hợp Database & Vertical Slice cơ bản | 5 | `QA / CI` | `Todo` |
+| **US-16** | Kiểm thử tích hợp Database & Vertical Slice cơ bản | 5 | `QA / CI` | `In Progress` |
 
 ---
 

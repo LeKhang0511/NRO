@@ -95,7 +95,7 @@ Tài liệu quản lý toàn bộ yêu cầu sản phẩm theo **Epic** và **Us
   - *Là* Người chơi, *tôi muốn* đăng ký và đăng nhập bằng tài khoản lưu trong `nro_9sao_acc`, *để* vào được màn hình chọn nhân vật an toàn.
 - **US-15** `[P0 | 5 SP | Todo]` — **Tạo, chọn và lưu nhân vật vào PostgreSQL**
   - *Là* Người chơi, *tôi muốn* tạo nhân vật mới, thoát game và đăng nhập lại vẫn giữ nguyên chỉ số/vị trí, *để* không bị mất tiến trình.
-- **US-16** `[P0 | 5 SP | Todo]` — **Kiểm thử tích hợp Database & Vertical Slice cơ bản**
+- **US-16** `[P0 | 5 SP | In Progress]` — **Kiểm thử tích hợp Database & Vertical Slice cơ bản**
   - *Là* Team Dev, *tôi muốn* có integration test và kiểm thử luồng `Đăng nhập -> Chọn nhân vật -> Vào map -> Di chuyển -> Chiến đấu -> Lưu`, *để* xác nhận game chạy ổn định end-to-end.
 
 ---

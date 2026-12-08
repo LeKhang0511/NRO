@@ -25,7 +25,11 @@ namespace NRO_Server.DatabaseManager.Player
                     DbContext.gI()?.ConnectToAccount();
                     using DbCommand command = DbContext.gI()?.Connection.CreateCommand();
                     if (command == null) return false;
-                    command.CommandText = $"SELECT \"id\" FROM \"character\" WHERE \"name\" = '{nameCheck}'";
+                    command.CommandText = "SELECT \"id\" FROM \"character\" WHERE \"Name\" = @nameCheck";
+                    var pName = command.CreateParameter();
+                    pName.ParameterName = "@nameCheck";
+                    pName.Value = nameCheck;
+                    command.Parameters.Add(pName);
                     using var reader = command.ExecuteReader();
                     if (reader.HasRows)
                     {

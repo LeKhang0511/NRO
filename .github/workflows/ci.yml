@@ -108,6 +108,20 @@ jobs:
           psql -h localhost -U nro -d nro_9sao_acc -v ON_ERROR_STOP=1 -f db/seeds/dev_seed.sql
           psql -h localhost -U nro -d nro_9sao_acc -v ON_ERROR_STOP=1 -f db/seeds/dev_seed.sql
 
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run PostgreSQL Integration Tests
+        env:
+          NRO_RUN_INTEGRATION_TESTS: "true"
+          NRO_DB_HOST: localhost
+          NRO_DB_PORT: "5432"
+          NRO_DB_USER: nro
+          NRO_DB_PASSWORD: nro_password
+        run: dotnet test tests/be/NRO.Tests.csproj --configuration Release
+
       - name: Run db/migrations scripts (if present)
         env:
           PGPASSWORD: nro_password
