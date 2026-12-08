@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  be-build-test:
+    name: Backend Build & Test (.NET 6)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 6
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore be/NRO_9SAO.csproj
+
+      - name: Build Backend
+        run: dotnet build be/NRO_9SAO.csproj --no-restore --configuration Release
+
+      - name: Run Tests (if present)
+        run: |
+          if find tests -name "*.csproj" | grep -q .; then
+            dotnet test tests --configuration Release
+          else
+            echo "No .csproj test projects found in tests/, skipping."
+          fi
+
+  docker-build-check:
+    name: Docker Compose & Image Build Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml
+        run: docker compose config -q
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Backend Docker image (dry-run)
+        uses: docker/build-push-action@v6
+        with:
+          context: ./be
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  db-init-check:
+    name: PostgreSQL Init & Migrations Check
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: nro
+          POSTGRES_PASSWORD: nro_password
+          POSTGRES_DB: nro_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install postgresql-client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Run db/init scripts
+        env:
+          PGPASSWORD: nro_password
+        run: |
+          for f in db/init/*.sql; do
+            [ -e "$f" ] || continue
+            echo "Running $f..."
+            psql -h localhost -U nro -d nro_db -v ON_ERROR_STOP=1 -f "$f"
+          done
+
+      - name: Run db/migrations scripts (if present)
+        env:
+          PGPASSWORD: nro_password
+        run: |
+          for f in db/migrations/*.sql; do
+            [ -e "$f" ] || continue
+            echo "Running migration $f..."
+            psql -h localhost -U nro -d nro_db -v ON_ERROR_STOP=1 -f "$f"
+          done
