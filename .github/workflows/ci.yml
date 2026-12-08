@@ -26,9 +26,13 @@ jobs:
 
       - name: Run Tests (if present)
         run: |
-          if find tests -name "*.csproj" | grep -q .; then
-            dotnet test tests --configuration Release
-          else
+          found=0
+          for proj in $(find tests -name "*.csproj"); do
+            found=1
+            echo "Running tests in $proj..."
+            dotnet test "$proj" --configuration Release
+          done
+          if [ "$found" -eq 0 ]; then
             echo "No .csproj test projects found in tests/, skipping."
           fi
 
