@@ -25,12 +25,12 @@ Tài liệu quản lý toàn bộ yêu cầu sản phẩm theo **Epic** và **Us
     - [x] `ci.yml` tự động chạy build `.NET 6`, kiểm tra Docker và test SQL init.
     - [x] `docker-compose.yml` có `healthcheck` cho PostgreSQL và profile `dev` cho Adminer.
 
-- **US-02** `[P0 | 3 SP | Todo]` — **Tách cấu hình môi trường BE bằng Environment Variables**
+- **US-02** `[P0 | 3 SP | Done]` — **Tách cấu hình môi trường BE bằng Environment Variables**
   - *Là* Backend Dev, *tôi muốn* `be/` đọc chuỗi kết nối PostgreSQL từ biến môi trường (fallback về `be/config.json`), *để* chạy `dotnet run` trên máy host (`localhost`) hoặc Docker (`postgres`) mà không phải sửa tay `config.json`.
   - *Phạm vi:* `be/Sources/`, `be/config.json`, `.env.example`.
   - *Acceptance Criteria:*
-    - [ ] Khi set `NRO_DB_HOST=localhost`, `dotnet run` kết nối được DB local.
-    - [ ] Khi chạy trong Docker Compose, mặc định dùng `host=postgres` từ `config.json` hoặc env.
+    - [x] Khi set `NRO_DB_HOST=localhost`, `dotnet run` kết nối được DB local.
+    - [x] Khi chạy trong Docker Compose, mặc định dùng `host=postgres` từ `config.json` hoặc env.
 
 ### Epic E2: Database & Migration Stability
 - **US-03** `[P0 | 5 SP | Todo]` — **Nạp & xác thực toàn bộ dữ liệu PostgreSQL từ `pg_converted/`**
@@ -47,11 +47,11 @@ Tài liệu quản lý toàn bộ yêu cầu sản phẩm theo **Epic** và **Us
     - [ ] Chạy idempotent (`ON CONFLICT DO NOTHING`) không lỗi khi chạy lại nhiều lần.
 
 ### Epic E5: Automated Testing & QA
-- **US-05** `[P0 | 5 SP | Todo]` — **Khởi tạo bộ Unit Test đầu tiên cho Backend (`tests/be/`)**
+- **US-05** `[P0 | 5 SP | Done]` — **Khởi tạo bộ Unit Test đầu tiên cho Backend (`tests/be/`)**
   - *Là* Backend Dev, *tôi muốn* tạo project xUnit `tests/be/NRO.Tests.csproj` tham chiếu `be/NRO_9SAO.csproj`, *để* CI thực sự chạy `dotnet test` trên mỗi Pull Request.
   - *Phạm vi:* `tests/be/`, `.github/workflows/ci.yml`.
   - *Acceptance Criteria:*
-    - [ ] Có ít nhất 5 unit test cho các hàm xử lý dữ liệu/tính toán lõi trong `be/Sources/`.
+    - [x] Có ít nhất 5 unit test cho các hàm xử lý dữ liệu/tính toán lõi trong `be/Sources/`.
     - [ ] `dotnet test tests --configuration Release` pass trên GitHub Actions.
 
 ### Epic E3: Backend Gameplay & Security

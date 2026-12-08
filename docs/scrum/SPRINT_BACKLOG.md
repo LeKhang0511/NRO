@@ -10,12 +10,12 @@
 
 | Task ID | User Story | Công việc cụ thể | Thành phần | Effort | Trạng thái |
 | :--- | :---: | :--- | :---: | :---: | :---: |
-| **T1.1** | US-02 | Kiểm tra chỗ đọc `config.json` trong `be/Sources/` và hỗ trợ override `NRO_DB_*` từ env | `BE` | 3h | `Todo` |
-| **T1.2** | US-02 | Cập nhật `.env.example` và test chạy `dotnet run` trực tiếp trên máy host | `BE` | 1h | `Todo` |
+| **T1.1** | US-02 | Kiểm tra chỗ đọc `config.json` trong `be/Sources/` và hỗ trợ override `NRO_DB_*` từ env | `BE` | 3h | `Done` |
+| **T1.2** | US-02 | Cập nhật `.env.example` và test chạy `dotnet run` trực tiếp trên máy host | `BE` | 1h | `Done` |
 | **T2.1** | US-03 | Đưa schema/data chuẩn từ `db/pg_converted/` thành `db/migrations/V001__initial_schema.sql` | `DB` | 4h | `Todo` |
 | **T2.2** | US-03 | Kiểm thử khởi tạo sạch Docker volume + xác nhận job `db-init-check` trên GitHub Actions pass | `DB / CI` | 2h | `Todo` |
-| **T3.1** | US-05 | Khởi tạo `tests/be/NRO.Tests.csproj` (xUnit) và tham chiếu `be/NRO_9SAO.csproj` | `QA / BE` | 2h | `Todo` |
-| **T3.2** | US-05 | Viết tối thiểu 5 unit test cho logic tính toán/validation cốt lõi trong `be/Sources/` | `QA / BE` | 4h | `Todo` |
+| **T3.1** | US-05 | Khởi tạo `tests/be/NRO.Tests.csproj` (xUnit) và tham chiếu `be/NRO_9SAO.csproj` | `QA / BE` | 2h | `Done` |
+| **T3.2** | US-05 | Viết tối thiểu 5 unit test cho logic tính toán/validation cốt lõi trong `be/Sources/` | `QA / BE` | 4h | `Done` |
 | **T3.3** | US-05 | Xác nhận job `be-build-test` trong `.github/workflows/ci.yml` chạy và pass `dotnet test` | `CI` | 1h | `Todo` |
 
 ---

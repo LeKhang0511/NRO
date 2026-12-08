@@ -120,6 +120,7 @@ namespace NRO_Server.DatabaseManager
                 MySqlPassword = dbSection.GetSection("password").Value;
                 MySqlDBData = dbSection.GetSection("database").GetSection("data").Value;
                 MySqlDBAccount = dbSection.GetSection("database").GetSection("account").Value;
+                ApplyDatabaseEnvOverrides();
             }
             catch (Exception e)
             {
@@ -197,6 +198,24 @@ namespace NRO_Server.DatabaseManager
             Mount = _configuration.GetSection("server").GetSection("resource").GetSection("mount").Value;
             EffectData = _configuration.GetSection("server").GetSection("resource").GetSection("effect").GetSection("data").Value;
             EffectImg = _configuration.GetSection("server").GetSection("resource").GetSection("effect").GetSection("image").Value;
+        }
+        public static void ApplyDatabaseEnvOverrides()
+        {
+            MySqlHost = GetEnvOrDefault("NRO_DB_HOST", MySqlHost);
+            if (int.TryParse(Environment.GetEnvironmentVariable("NRO_DB_PORT"), out var envPort))
+            {
+                MySqlPort = envPort;
+            }
+            MySqlUsername = GetEnvOrDefault("NRO_DB_USER", MySqlUsername);
+            MySqlPassword = GetEnvOrDefault("NRO_DB_PASSWORD", MySqlPassword);
+            MySqlDBData = GetEnvOrDefault("NRO_DB_DATA", MySqlDBData);
+            MySqlDBAccount = GetEnvOrDefault("NRO_DB_ACCOUNT", MySqlDBAccount);
+        }
+
+        public static string GetEnvOrDefault(string envName, string fallback)
+        {
+            var value = Environment.GetEnvironmentVariable(envName);
+            return string.IsNullOrWhiteSpace(value) ? fallback : value.Trim();
         }
     }
 }
