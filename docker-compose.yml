@@ -12,6 +12,11 @@ services:
     volumes:
       - nro_pgdata:/var/lib/postgresql/data
       - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nro -d nro_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   be:
     build:
@@ -19,9 +24,21 @@ services:
     container_name: nro_be
     restart: unless-stopped
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     ports:
       - "14445:14445"
+
+  adminer:
+    image: adminer:latest
+    container_name: nro_adminer
+    restart: unless-stopped
+    profiles: ["dev"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
 
 volumes:
   nro_pgdata:
